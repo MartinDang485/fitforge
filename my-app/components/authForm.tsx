@@ -3,7 +3,7 @@ import { useState } from "react"
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from "next/navigation"
 import { Input } from "@/components/ui/input"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle} from "@/components/ui/card"
+import { Card, CardContent, CardFooter, CardHeader, CardTitle} from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
@@ -80,7 +80,8 @@ export default function AuthForm({mode} : { mode: Mode}) {
                         <Label htmlFor="email">Email</Label>
                         <Input 
                             type="email" 
-                            id="email" value={email} 
+                            id="email" 
+                            value={email} 
                             onChange={(e) => setEmail(e.target.value)}
                             required
                             autoComplete="email"
@@ -93,6 +94,7 @@ export default function AuthForm({mode} : { mode: Mode}) {
                             id="password" 
                             value={password} 
                             onChange={(e) => setPassword(e.target.value)}
+                            required
                             autoComplete={isSignin ? "current-password" : "new-password"}
                         />
                     </div>
