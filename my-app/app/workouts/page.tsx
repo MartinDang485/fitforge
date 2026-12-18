@@ -1,5 +1,7 @@
 
 import ExercisePanel from "@/components/exercisePanel"
+import SignOutButton from "@/components/signOutButton"
+
 //To be function to get workouts instead of exercises
 async function getWorkouts() {
     const res = await fetch(`${process.env.NEXT_URL}/api/exerciseapi`, {
@@ -26,6 +28,7 @@ export default async function WorkoutsComponent() {
     return (
 
         <div>
+            <SignOutButton></SignOutButton>
             <h2>All exercises</h2>
             <h1>{data}</h1>
             <ExercisePanel></ExercisePanel>
